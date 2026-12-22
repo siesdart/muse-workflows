@@ -1,0 +1,5 @@
+name: "memory_cleanup"
+title: "메모리 정리"
+description: "일별 기록에 쌓인 메모리 항목을 분류해 운영 로그와 중요도 낮은 항목을 정리하고, 선호·경계·정정 기록은 근거로 남길 때 쓴다. 메모리 쌓인 거 정리해줘, 일별 기록 분류해줘 같은 요청에 쓴다."
+category: "Work and knowledge"
+include_in_prompt: false

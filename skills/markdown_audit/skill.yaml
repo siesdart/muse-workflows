@@ -1,0 +1,5 @@
+name: "markdown_audit"
+title: "마크다운 전수조사와 중복 정리"
+description: "AGENTS.md, MEMORY.md, 목표 파일, 정기 작업 지시, 스킬 파일, 피드 프롬프트, 선제 메시지 선호 설정 등 관리 중인 마크다운 전체에서 낡은 내용·중복·부산물을 전수조사해 단일 원본으로 정리할 때 쓴다."
+category: "Work and knowledge"
+include_in_prompt: false
