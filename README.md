@@ -27,3 +27,13 @@ Muse 개인 에이전트 환경에서 쓰는 검증형 워크플로와 그 절�
 - 스킬: `~/workspace/custom-skills/<skill_name>/`
 - 일별 기록: `~/memory/*.md`
 - 운영 규약: `~/AGENTS.md` (있으면 함께 따른다)
+
+## GitHub Actions 재사용 워크플로
+
+위 Muse 워크플로와 별개로, GitHub Actions에서 재사용하는 워크플로를 `.github/workflows/`에 둔다.
+
+| 워크플로 | 하는 일 |
+|---|---|
+| `.github/workflows/notify-muse.yml` | 호출한 워크플로의 실행 결과(성공·실패 등)를 Muse Mail 주소로 메일 발송해, Muse가 결과를 받아 보고할 수 있게 한다 |
+
+호출하는 쪽에서는 결과를 알릴 잡 뒤에 `needs`와 `if: always()`를 붙인 잡을 추가하고, `status`와 `to`(Muse Mail 주소) 입력, `MAIL_USERNAME`·`MAIL_PASSWORD` 시크릿을 넘긴다. 사용 예시는 워크플로 파일 상단 주석에 있다. SMTP 서버는 기본값이 네이버(`smtp.naver.com:587`, STARTTLS)이며 입력으로 바꿀 수 있다.
