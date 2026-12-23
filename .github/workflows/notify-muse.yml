@@ -1,0 +1,80 @@
+name: Notify Muse by email
+
+# Reusable GitHub Actions workflow (not a Muse workflow).
+# Sends a workflow result to a Muse Mail address so Muse can report it.
+#
+# Caller example:
+#   jobs:
+#     deploy:
+#       runs-on: ubuntu-latest
+#       steps: [...]
+#     notify:
+#       needs: deploy
+#       if: always()
+#       uses: siesdart/muse-workflows/.github/workflows/notify-muse.yml@main
+#       with:
+#         status: ${{ needs.deploy.result }}
+#         to: your-muse@muse.ai
+#       secrets:
+#         MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+#         MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+
+on:
+  workflow_call:
+    inputs:
+      status:
+        description: "Result of the job being reported (success, failure, cancelled, skipped)"
+        required: true
+        type: string
+      to:
+        description: "Muse Mail address that receives the result"
+        required: true
+        type: string
+      subject:
+        description: "Optional subject override. Defaults to '[<repo>] <workflow> <status>'"
+        required: false
+        type: string
+        default: ""
+      server_address:
+        description: "SMTP server address"
+        required: false
+        type: string
+        default: smtp.naver.com
+      server_port:
+        description: "SMTP server port"
+        required: false
+        type: number
+        default: 587
+    secrets:
+      MAIL_USERNAME:
+        description: "SMTP username (full email address)"
+        required: true
+      MAIL_PASSWORD:
+        description: "SMTP password or app password"
+        required: true
+
+permissions: {}
+
+jobs:
+  notify:
+    name: Notify Muse by email
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📧 Notify Muse by email
+        uses: dawidd6/action-send-mail@v25
+        with:
+          server_address: ${{ inputs.server_address }}
+          server_port: ${{ inputs.server_port }}
+          secure: false
+          require_tls: true
+          username: ${{ secrets.MAIL_USERNAME }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          subject: ${{ inputs.subject != '' && inputs.subject || format('[{0}] {1} {2}', github.event.repository.name, github.workflow, inputs.status) }}
+          to: ${{ inputs.to }}
+          from: ${{ secrets.MAIL_USERNAME }}
+          body: |
+            Repository: ${{ github.repository }}
+            Workflow: ${{ github.workflow }}
+            Status: ${{ inputs.status }}
+            Commit: ${{ github.sha }}
+            Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
